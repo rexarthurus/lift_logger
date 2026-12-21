@@ -10,10 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="HD Log">
 <meta name="theme-color" content="#131a26">
 <style>
-:root{--bg:#131a26;--card:#1b2434;--in:#111823;--line:#2b374c;--tx:#e8edf5;--mut:#8f9db3;--acc:#6ec1ff;--ok:#7bd88f;--warn:#f2b84b;color-scheme:dark}
+:root{--bg:#131a26;--card:#1b2434;--in:#111823;--line:#2b374c;--tx:#e8edf5;--mut:#8f9db3;--acc:#6ec1ff;--ok:#7bd88f;--warn:#f2b84b;--btn:#26334a;--onacc:#07131f;--dbg:#3a2428;--dtx:#ff9a9a;--wbg:#3a3020;--tabs:rgba(27,36,52,.96);color-scheme:dark}
+[data-theme=github]{--bg:#0d1117;--card:#161b22;--in:#010409;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922;--btn:#21262d;--onacc:#0d1117;--dbg:#3d1f20;--dtx:#ff7b72;--wbg:#3b2e12;--tabs:rgba(22,27,34,.96)}
+[data-theme=dracula]{--bg:#282a36;--card:#343746;--in:#21222c;--line:#4b4e63;--tx:#f8f8f2;--mut:#a9afc8;--acc:#bd93f9;--ok:#50fa7b;--warn:#ffb86c;--btn:#44475a;--onacc:#21222c;--dbg:#4a2c3a;--dtx:#ff7a7a;--wbg:#4a3a2c;--tabs:rgba(52,55,70,.96)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
+body{padding:calc(env(safe-area-inset-top) + 28px) 0 calc(72px + env(safe-area-inset-bottom))}body.mqmin{padding-top:env(safe-area-inset-top)}
 main{max-width:560px;margin:0 auto;padding:12px 14px}
 h1{font:800 26px/1.1 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;margin:4px 0 2px;letter-spacing:-.01em}
 h2{font-size:17px;margin:0}
@@ -24,14 +26,25 @@ h2{font-size:17px;margin:0}
 .plate{width:56px;height:56px;border-radius:50%;border:5px solid var(--acc);display:grid;place-items:center;font:800 26px ui-rounded,system-ui;flex:none}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 input{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;min-height:44px;background:var(--acc);color:#07131f}
-button.g{background:#26334a;color:var(--tx)}button.d{background:#3a2428;color:#ff9a9a}
-.seg{display:flex;gap:6px}.seg button{flex:1;background:#26334a;color:var(--mut);padding:10px 0}.seg button.on{background:var(--acc);color:#07131f}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(27,36,52,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;min-height:44px;background:var(--acc);color:var(--onacc)}
+button.g{background:var(--btn);color:var(--tx)}button.d{background:var(--dbg);color:var(--dtx)}
+.seg{display:flex;gap:6px}.seg button{flex:1;background:var(--btn);color:var(--mut);padding:10px 0}.seg button.on{background:var(--acc);color:var(--onacc)}
+.seg.w{flex-wrap:wrap}.seg.w button{flex:1 0 44px}button:disabled{opacity:.35}
+#mq{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top);background:#07090c;border-bottom:1px solid var(--line);display:flex}
+#mqt{flex:1;min-width:0;height:28px;overflow:hidden;position:relative;color:var(--warn);font:800 15px/28px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 6px color-mix(in srgb,var(--warn) 55%,transparent)}
+#mqt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+#mqs{display:inline-flex;white-space:nowrap;animation:mq 600s linear infinite}#mqt.p #mqs{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+#mq button,#mqr{background:#07090c;color:var(--warn);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:1;min-height:0;padding:0;width:36px;height:28px}
+#mq button{border:0;border-left:1px solid var(--line);border-radius:0}
+#mqr{display:none;position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 4px);right:6px;height:26px;opacity:.85}
+body.mqmin #mq{display:none}body.mqmin #mqr{display:block}
+@media(prefers-reduced-motion:reduce){#mqs{animation:none}#mqt{overflow-x:auto}}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--tabs);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:12px;padding:10px 0 8px}.tabs button.on{color:var(--acc)}
 .tip{border-left:4px solid var(--acc)}.tip.w{border-color:var(--warn)}.tip.o{border-color:var(--ok)}
 .tgt{margin:8px 0 0;font-weight:600;color:var(--acc)}
-.warn{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#3a3020;color:var(--warn);font-size:14px}
+.warn{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--wbg);color:var(--warn);font-size:14px}
 .big{font:800 22px ui-rounded,system-ui}
 svg.ch{width:100%;height:auto;display:block;cursor:pointer}
 svg .gl{stroke:var(--line);stroke-width:1}svg text{fill:var(--mut);font-size:10px}
@@ -39,10 +52,11 @@ svg .ln{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}svg .
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:#111;padding:10px 16px;border-radius:20px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style></head><body>
+<div id="mq"><div id="mqt" onclick="this.classList.toggle('p')"><div id="mqs"></div></div><button onclick="mqToggle()" aria-label="Minimize quotes">▲</button></div><button id="mqr" onclick="mqToggle()" aria-label="Show quotes">▼</button>
 <main></main><div id="toast"></div>
 <nav class="tabs">
 <button data-t="log" onclick="go('log')">Log</button><button data-t="prog" onclick="go('prog')">Progress</button>
-<button data-t="hist" onclick="go('hist')">History</button><button data-t="bak" onclick="go('bak')">Backup</button></nav>
+<button data-t="hist" onclick="go('hist')">History</button><button data-t="cfg" onclick="go('cfg')">Config</button><button data-t="bak" onclick="go('bak')">Backup</button></nav>
 <script>
 const EX={
 squat:{n:'Barbell Back Squat',a:'or Hack Squat / Leg Press',lo:6,hi:10,inc:10,w:'2 warm-ups',c:'Safety pins just below bottom depth, brace hard, knees over toes.'},
@@ -50,11 +64,22 @@ bench:{n:'Flat or Incline Bench Press',a:'or Machine Chest Press',lo:6,hi:10,inc
 row:{n:'Barbell Row',a:'or Chest-Supported T-Bar Row',lo:6,hi:10,inc:5,w:'optional',c:'Keep your torso locked at a fixed angle.'},
 deadlift:{n:'Trap Bar Deadlift',a:'or Conventional / Romanian',lo:6,hi:8,inc:10,w:'2–3 warm-ups',c:'Brace, neutral spine, push the floor away. Stop if your lower back rounds.'},
 ohp:{n:'Standing Overhead Press',a:'or Seated Dumbbell Press',lo:6,hi:10,inc:5,w:'1 warm-up',c:'Squeeze glutes and core; press until biceps align with ears.'},
-pull:{n:'Underhand Close-Grip Pulldown',a:'or Weighted Chin-Up',lo:6,hi:10,inc:5,w:'optional',c:'Palms-up shoulder-width grip, elbows to hips, hold the bottom 1 second.'}};
-const WK={A:['squat','bench','row'],B:['deadlift','ohp','pull']},EXk=Object.keys(EX),EXW={};
-for(const w in WK)WK[w].forEach(k=>EXW[k]=w);
+pull:{n:'Underhand Close-Grip Pulldown',a:'or Weighted Chin-Up',lo:6,hi:10,inc:5,w:'optional',c:'Palms-up shoulder-width grip, elbows to hips, hold the bottom 1 second.'},
+pullup:{n:'Pull-Up',a:'or Chin-Up',lo:6,hi:10,inc:5,w:'optional',bw:1,c:'Full hang to chin over the bar, no kipping. Weight is added weight; use 0 for bodyweight.'},
+curl:{n:'Barbell Curl',a:'or Dumbbell Curl',lo:6,hi:10,inc:5,w:'optional',c:'Elbows pinned at your sides, no swinging, control the lowering.'}};
+const EXk=Object.keys(EX),THEMES={default:['Default','#131a26'],github:['GitHub Dark','#0d1117'],dracula:['Dracula','#282a36']};
 const K='hdlog1';let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 S=S&&Array.isArray(S.sessions)?S:{sessions:[]};
+let WK;
+function norm(){const c=S.cfg=S.cfg||{},w=c.wk=c.wk||{A:['squat','bench','row'],B:['deadlift','ohp','pull']};
+ for(const x in w)w[x]=(Array.isArray(w[x])?w[x]:[]).filter(k=>EX[k]);
+ if(!Object.keys(w).length){w.A=['squat','bench','row'];w.B=['deadlift','ohp','pull']}
+ c.order=(Array.isArray(c.order)?c.order:[]).filter((x,i,a)=>w[x]&&a.indexOf(x)===i);for(const x in w)if(!c.order.includes(x))c.order.push(x);
+ if(!THEMES[c.theme])c.theme='default';c.rest=Number.isInteger(+c.rest)&&+c.rest>=0&&+c.rest<=4&&c.rest!==''&&c.rest!==null?+c.rest:1;WK=w;applyTheme()}
+function applyTheme(){document.body.classList.toggle('mqmin',!!S.cfg.mq);document.documentElement.dataset.theme=S.cfg.theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[S.cfg.theme][1]}
+const ord=()=>S.cfg.order,exw=k=>ord().find(w=>WK[w].includes(k))||null;
+function nextW(cur){const o=ord(),n=o.length,i=o.indexOf(cur);for(let j=1;j<=n;j++){const w=o[(i+j+n)%n];if(WK[w].length)return w}return o[0]}
+norm();
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save. Export a backup.')}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let tab='log',draft=null,metric='w';const CH={};
@@ -66,32 +91,32 @@ const addD=(s,n)=>new Date(D(s)+n*864e5).toISOString().slice(0,10);
 const fmt=(s,o)=>new Date(D(s)).toLocaleDateString(undefined,Object.assign({timeZone:'UTC'},o||{month:'short',day:'numeric'}));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ss=()=>S.sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t);
-const logged=e=>e&&+e.w>0&&+e.r>0;
+const logged=(e,k)=>e&&+e.r>0&&(+e.w>0||!!(EX[k]&&EX[k].bw));
 const beat=(c,p)=>c.w>p.w||(c.w===p.w&&c.r>p.r);
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
 
 function analyze(){
  const L=ss(),last={},hs={};EXk.forEach(k=>hs[k]=[]);
- const info=L.map(s=>{const res=[];for(const k of EXk){const e=(s.ex||{})[k];if(!logged(e))continue;
+ const info=L.map(s=>{const res=[];for(const k of EXk){const e=(s.ex||{})[k];if(!logged(e,k))continue;
   const cur={w:+e.w,r:+e.r,date:s.date,fail:e.fail,wk:s.wk};res.push({k,beat:last[k]?beat(cur,last[k]):null});last[k]=cur;hs[k].push(cur)}
   return{s,res}});
  return{L,info,hs}}
 
 // Recovery logic: systemic stall => extra rest days; single stalled lift => rest that lift.
 function advice(){
- const{L,info,hs}=analyze(),A={L,hs,next:'A',extra:0,skip:[],msgs:[],earliest:null,streak:0};
+ const{L,info,hs}=analyze(),A={L,hs,next:nextW(null),extra:0,skip:[],msgs:[],earliest:null,streak:0};
  if(!L.length)return A;
- const ls=L[L.length-1];A.next=ls.wk==='A'?'B':'A';
+ const ls=L[L.length-1];A.next=nextW(ls.wk);
  let st=0;for(let i=info.length-1;i>=0;i--){const c=info[i].res.filter(x=>x.beat!==null);if(!c.length||c.some(x=>x.beat))break;st++}
  A.streak=st;
  const en=L.slice(-2).map(s=>+s.energy).filter(Boolean),low=en.length&&en.reduce((a,b)=>a+b)/en.length<=2.5;
  if(st>=2){A.extra=(st>=3||low)?2:1;
   A.msgs.push(`None of your lifts improved in the last ${st} sessions. Take ${A.extra} extra rest day${A.extra>1?'s':''} before the next workout.${low?' Your energy scores were low too.':''}`)}
  else for(const k of EXk){const h=hs[k];if(h.length<3)continue;
-  const lw=info.slice().reverse().find(x=>x.s.wk===EXW[k]);if(!lw||!lw.res.some(r=>r.k===k))continue;
+  const lw=info.slice().reverse().find(x=>x.s.wk===exw(k));if(!lw||!lw.res.some(r=>r.k===k))continue;
   const n=h.length;if(!beat(h[n-1],h[n-2])&&!beat(h[n-2],h[n-3])){A.skip.push(k);
-   A.msgs.push(`${EX[k].n} stalled for two sessions while your other lifts moved up. Rest it next time (skip it in Workout ${EXW[k]}), then resume at the same weight.`)}}
- A.earliest=addD(ls.date,2+A.extra);
+   A.msgs.push(`${EX[k].n} stalled for two sessions while your other lifts moved up. Rest it next time (skip it in Workout ${exw(k)}), then resume at the same weight.`)}}
+ A.earliest=addD(ls.date,1+S.cfg.rest+A.extra);
  return A}
 
 function target(k,hs){
@@ -102,6 +127,7 @@ function target(k,hs){
  else t=`Stay at ${l.w} lbs and beat ${l.r} strict reps (goal ${e.hi}).`;
  return t+(l.fail===false?' Last time wasn’t to failure, so go all the way.':'')}
 
+const lst=d=>EXk.filter(k=>(WK[d.wk]||[]).includes(k)||(d.wk0===d.wk&&logged(d.ex[k],k)));
 const newDraft=wk=>{const L=ss(),l=L[L.length-1],d=today();return{wk,date:d,energy:0,rest:l?Math.max(0,gap(l.date,d)-1):0,ex:{}}};
 function hint(){
  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||localStorage.getItem('hdhint'))return'';
@@ -110,29 +136,30 @@ function hint(){
 function vLog(){
  const A=advice(),d=draft=draft||newDraft(A.next);
  const n=d.id?ss().findIndex(s=>s.id===d.id)+1:A.L.length+1;
- let h=hint()+`<div class=hd><div class=plate>${d.wk}</div><div><h1>Session ${n}</h1><div class=mut>${d.wk==='A'?'Squat, bench press, row':'Deadlift, overhead press, pulldown'}</div></div></div>`;
+ let h=hint()+`<div class=hd><div class=plate>${d.wk}</div><div><h1>Session ${n}</h1><div class=mut>${lst(d).map(k=>EX[k].n).join(', ')}</div></div></div>`;
  if(!d.id){
   if(!A.L.length)h+=`<div class="card tip"><b>First session</b><div class=mut>Pick weights where you fail around 6 strict reps. I’ll suggest targets from here on.</div></div>`;
   else{const ready=today()>=A.earliest;
-   h+=`<div class="card tip ${A.msgs.length?'w':'o'}"><b>${ready?`Ready to train: Workout ${A.next} is next`:`Rest until ${fmt(A.earliest,{weekday:'short',month:'short',day:'numeric'})}, then Workout ${A.next}`}</b>${A.msgs.map(m=>`<div class=mut style="margin-top:6px;color:var(--tx)">${esc(m)}</div>`).join('')}${A.msgs.length?'':'<div class=mut>Your lifts are progressing. Keep the same schedule.</div>'}</div>`}}
- h+=`<div class=seg>${['A','B'].map(w=>`<button class="${d.wk===w?'on':''}" onclick="draft.wk='${w}';render()">Workout ${w}</button>`).join('')}</div>
+   h+=`<div class="card tip ${A.msgs.length?'w':'o'}"><b>${ready?`Ready to train: Workout ${A.next} is next`:`Earliest next workout: ${fmt(A.earliest,{weekday:'short',month:'short',day:'numeric'})} (Workout ${A.next})`}</b>${A.msgs.map(m=>`<div class=mut style="margin-top:6px;color:var(--tx)">${esc(m)}</div>`).join('')}${A.msgs.length?'':'<div class=mut>Your lifts are progressing. Keep the same schedule.</div>'}</div>`}}
+ h+=`<div class="seg w">${(ord().includes(d.wk)?ord():[...ord(),d.wk]).map((w,_,a)=>`<button class="${d.wk===w?'on':''}" onclick="draft.wk='${w}';render()">${a.length>3?w:'Workout '+w}</button>`).join('')}</div>
  <div class="card"><div class=row><div><label>Date</label><input type=date value="${d.date}" onchange="draft.date=this.value||today()"></div>
  <div><label>Rest days since last</label><input type=number inputmode=numeric min=0 value="${d.rest}" oninput="draft.rest=this.value"></div></div>
  <label>Energy and recovery (1 low, 5 high)</label><div class=seg>${[1,2,3,4,5].map(i=>`<button class="${d.energy===i?'on':''}" onclick="draft.energy=${i};render()">${i}</button>`).join('')}</div></div>`;
- for(const k of WK[d.wk]){const e=EX[k],v=d.ex[k]||{};
+ for(const k of lst(d)){const e=EX[k],v=d.ex[k]||{};
   h+=`<div class=card><h2>${e.n}</h2><div class=mut>${e.a}</div><div class=mut style="margin-top:4px">${e.c}</div>
   <div class=tgt>${esc(target(k,A.hs))}</div>${A.skip.includes(k)&&!d.id?`<div class=warn>Suggested: skip this lift today. It has stalled twice while your other lifts improved.</div>`:''}
   <label>Warm-up sets (${e.w})</label><input value="${esc(v.warm)}" placeholder="95 × 8, 135 × 5" oninput="sx('${k}','warm',this.value)">
-  <div class=row><div><label>Top set weight (lbs)</label><input type=number inputmode=decimal step=any value="${esc(v.w)}" oninput="sx('${k}','w',this.value)"></div>
+  <div class=row><div><label>${e.bw?'Added weight (lbs, 0 for bodyweight)':'Top set weight (lbs)'}</label><input type=number inputmode=decimal step=any value="${esc(v.w)}" oninput="sx('${k}','w',this.value)"></div>
   <div><label>Strict reps</label><input type=number inputmode=numeric value="${esc(v.r)}" oninput="sx('${k}','r',this.value)"></div></div>
   <label>Reached failure?</label><div class=seg>${[['Yes',true],['No',false]].map(([t,b])=>`<button class="${v.fail===b?'on':''}" onclick="sx('${k}','fail',${b});render()">${t}</button>`).join('')}</div>
   <label>Notes</label><input value="${esc(v.note)}" placeholder="7 strict + 1 sloppy" oninput="sx('${k}','note',this.value)"></div>`}
+ if(!lst(d).length)h+='<div class=card>This workout has no exercises yet. Add some on the Config tab.</div>';
  return h+`<button style="width:100%;margin-top:6px" onclick="saveS()">${d.id?'Save changes':'Save workout'}</button>
  <div class=mut style="margin:12px 2px">Rules: 4 seconds down, 1 second pause, 2 seconds up. Rest 2–3 minutes between exercises. Count only strict reps.</div>`}
 function sx(k,f,v){draft.ex[k]=draft.ex[k]||{};draft.ex[k][f]=v}
 function saveS(){
  const d=draft,ex={};let any=0;
- for(const k of WK[d.wk]){const e=d.ex[k];if(logged(e)){any=1;ex[k]=e}}
+ for(const k of lst(d)){const e=d.ex[k];if(logged(e,k)){any=1;ex[k]=e}}
  if(!any)return toast('Enter weight and reps for at least one lift');
  const s={id:d.id||Date.now().toString(36),t:d.id?d.t:Date.now(),date:d.date,wk:d.wk,energy:d.energy,rest:+d.rest||0,ex};
  S.sessions=S.sessions.filter(x=>x.id!==s.id).concat(s);save();draft=null;toast('Workout saved');scrollTo(0,0);render()}
@@ -158,7 +185,7 @@ document.addEventListener('click',ev=>{const sv=ev.target.closest&&ev.target.clo
 function vProg(){
  const{hs}=analyze();
  let h=`<h1>Progress</h1><div class=seg style="margin:10px 0 0">${[['w','Weight'],['r','Strict reps'],['e','Est. 1RM']].map(([m,t])=>`<button class="${metric===m?'on':''}" onclick="metric='${m}';render()">${t}</button>`).join('')}</div>`;
- for(const k of EXk){const q=hs[k],f=q[0],z=q[q.length-1];
+ for(const k of EXk){const q=hs[k],f=q[0],z=q[q.length-1];if(!q.length&&!exw(k))continue;
   h+=`<div class=card><h2>${EX[k].n}</h2><div class=mut>${q.length?`${q.length} session${q.length>1?'s':''}. ${f.w} lbs at the start, ${z.w} lbs now (${z.w-f.w>=0?'+':''}${z.w-f.w}).`:'Nothing logged yet.'}</div>${chart(k,q)}</div>`}
  return h+`<div class=mut>Est. 1RM uses the Epley formula: weight × (1 + reps ÷ 30). Tap a graph to see a session.</div>`}
 
@@ -167,10 +194,10 @@ function vHist(){
  if(!L.length)return h+'<div class=card>No workouts yet. Log your first one on the Log tab.</div>';
  const tot=L.length;
  L.forEach((s,i)=>{h+=`<div class=card><div class=hd><div style="flex:1"><h2>${fmt(s.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</h2><div class=mut>Session ${tot-i}, Workout ${s.wk}${s.energy?`, energy ${s.energy}/5`:''}, ${s.rest} rest day${s.rest==1?'':'s'}</div></div></div>`;
-  for(const k of WK[s.wk]){const e=s.ex[k];if(e)h+=`<div style="margin-top:6px"><b>${EX[k].n}</b>: ${esc(e.w)} lbs × ${esc(e.r)}${e.fail===false?' (not to failure)':''}${e.warm?`<div class=mut>Warm-ups: ${esc(e.warm)}</div>`:''}${e.note?`<div class=mut>${esc(e.note)}</div>`:''}</div>`}
+  for(const k of EXk){const e=s.ex[k];if(e)h+=`<div style="margin-top:6px"><b>${EX[k].n}</b>: ${+e.w||0} lbs × ${esc(e.r)}${e.fail===false?' (not to failure)':''}${e.warm?`<div class=mut>Warm-ups: ${esc(e.warm)}</div>`:''}${e.note?`<div class=mut>${esc(e.note)}</div>`:''}</div>`}
   h+=`<div class=row style="margin-top:10px"><button class=g onclick="edit('${s.id}')">Edit</button><button class=d onclick="del('${s.id}')">Delete</button></div></div>`});
  return h}
-function edit(id){draft=JSON.parse(JSON.stringify(S.sessions.find(s=>s.id===id)));go('log')}
+function edit(id){draft=JSON.parse(JSON.stringify(S.sessions.find(s=>s.id===id)));draft.wk0=draft.wk;go('log')}
 function del(id){if(confirm('Delete this workout? This can’t be undone.')){S.sessions=S.sessions.filter(s=>s.id!==id);save();render()}}
 
 function vBak(){return`<h1>Backup</h1><div class=card><h2>Your data stays on this phone</h2><div class=mut style="margin-top:4px">${S.sessions.length} workout${S.sessions.length==1?'':'s'} saved in this app’s storage. Deleting the app or clearing Safari data erases them, so export a backup every few weeks.</div>
@@ -183,11 +210,34 @@ async function exp(){
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
 function imp(i){const f=i.files[0];if(!f)return;
  f.text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.sessions))throw 0;
-  if(confirm(`Replace your current data with ${o.sessions.length} workouts from this file?`)){S=o;save();draft=null;go('log');toast('Backup imported')}}catch(e){toast('That file isn’t a valid backup')}})}
+  if(confirm(`Replace your current data with ${o.sessions.length} workouts from this file?`)){S=o;norm();save();draft=null;go('log');toast('Backup imported')}}catch(e){toast('That file isn’t a valid backup')}})}
 
-function render(){document.querySelector('main').innerHTML=({log:vLog,prog:vProg,hist:vHist,bak:vBak})[tab]();
+function vCfg(){const o=ord();return`<h1>Config</h1><div class=card><h2>Color theme</h2><div class=seg style="margin-top:10px">${Object.keys(THEMES).map(k=>`<button class="${S.cfg.theme===k?'on':''}" onclick="setTheme('${k}')">${THEMES[k][0]}</button>`).join('')}</div></div>
+ <div class=card><h2>Rest days between workouts</h2><div class=mut style="margin-top:4px">Full days off the app expects after each session. Extra rest from stalled progress is added on top.</div><div class=seg style="margin-top:10px">${[0,1,2,3,4].map(n=>`<button class="${S.cfg.rest===n?'on':''}" onclick="setRest(${n})">${n}</button>`).join('')}</div></div>
+ <div class=card><h2>Workout sequence</h2><div class=mut style="margin-top:4px">Workouts rotate in this order, then repeat. Use the arrows to reorder, or add more workouts.</div>
+ ${o.map((w,i)=>`<div class=hd style="margin-top:12px"><div class=plate style="width:44px;height:44px;font-size:20px;border-width:4px">${w}</div><div style="flex:1;min-width:0"><b>Workout ${w}</b><div class=mut>${WK[w].length?WK[w].map(k=>EX[k].n).join(', '):'No exercises yet'}</div></div>
+ <button class=g style="padding:10px 12px" onclick="mv('${w}',-1)" ${i?'':'disabled'}>↑</button><button class=g style="padding:10px 12px" onclick="mv('${w}',1)" ${i<o.length-1?'':'disabled'}>↓</button><button class=d style="padding:10px 12px" onclick="delW('${w}')" ${o.length>1?'':'disabled'}>✕</button></div>`).join('')}
+ ${o.length<8?`<button class=g style="width:100%;margin-top:14px" onclick="addW()">Add Workout ${'ABCDEFGH'.split('').find(x=>!WK[x])}</button>`:''}</div>
+ <div class=card><h2>Assign exercises</h2><div class=mut style="margin-top:4px">Each exercise goes in one workout, or Off to hide it from logging. History is kept.</div>
+ ${EXk.map(k=>{const w=exw(k)||'-';return`<div style="margin-top:14px"><b>${EX[k].n}</b><div class="seg w" style="margin-top:6px">${[...o.map(x=>[x,x]),['-','Off']].map(([v,t])=>`<button class="${w===v?'on':''}" onclick="place('${k}','${v}')">${t}</button>`).join('')}</div></div>`}).join('')}</div>`}
+function mv(w,d){const o=ord(),i=o.indexOf(w),j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];save();render()}
+function addW(){const l='ABCDEFGH'.split('').find(x=>!WK[x]);if(!l)return;WK[l]=[];ord().push(l);save();render()}
+function delW(w){if(ord().length<2||!confirm(`Delete Workout ${w}? Its exercises will be set to Off. Logged history is kept.`))return;
+ delete WK[w];S.cfg.order=ord().filter(x=>x!==w);if(draft&&!draft.id&&draft.wk===w)draft=null;save();render()}
+function setRest(n){S.cfg.rest=n;save();render()}
+function setTheme(t){S.cfg.theme=t;applyTheme();save();render()}
+function place(k,v){const cur=exw(k);if(cur===(v==='-'?null:v))return;
+ if(cur)WK[cur]=WK[cur].filter(x=>x!==k);
+ if(v!=='-'){WK[v].push(k);WK[v].sort((a,b)=>EXk.indexOf(a)-EXk.indexOf(b))}
+ save();render()}
+function render(){document.querySelector('main').innerHTML=({log:vLog,prog:vProg,hist:vHist,bak:vBak,cfg:vCfg})[tab]();
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
 function go(t){tab=t;scrollTo(0,0);render()}
-render();
+const QUOTES=[["Let no one fear death, for the Savior’s death has set us free.", "St John Chrysostom"], ["It is later than you think; hasten, therefore, to do the will of God.", "St Seraphim of Platina"], ["I no longer fear God, but I love Him.", "St Anthony the Great"], ["Our life and our death is with our neighbor.", "St Anthony the Great"], ["Without temptation, no one can be saved.", "St Anthony the Great"], ["The great work of a man is to take the blame for his own sins before God, and to expect temptation to his last breath.", "St Anthony the Great"], ["I will have no mercy on you, nor will God, if you make no effort yourself.", "St Anthony the Great"], ["The one who sits in solitude is free from the wars of hearing, speech and sight, but must still fight his own heart.", "St Anthony the Great"], ["I have often repented of speaking, but never of keeping silent.", "Abba Arsenius"], ["Flee, be silent, pray always.", "Abba Arsenius"], ["Go, sit in your cell, and your cell will teach you everything.", "Abba Moses the Black"], ["My sins run out behind me and I do not see them, yet I come to judge another.", "Abba Moses the Black"], ["Teach your mouth to say what is in your heart.", "Abba Poemen"], ["Do not give your heart to what cannot satisfy it.", "Abba Poemen"], ["Water is soft and stone is hard, yet dripping water wears the stone away.", "Abba Poemen"], ["If you wish, you can become all flame.", "Abba Joseph"], ["If you correct someone in anger, you are only satisfying your own passion.", "Abba Macarius"], ["I do not know whether I have even begun to repent.", "Abba Sisoes"], ["If you have a heart, you can be saved.", "Abba Pambo"], ["I never went to sleep with a grudge, nor let anyone sleep with one against me.", "Abba Agathon"], ["When evil thoughts press hard, I run to prayer as a man runs to a tree, and I am saved.", "Abba John the Dwarf"], ["What can sin do where there is repentance? And what use is love where there is pride?", "Abba Elias"], ["I spent fourteen years in Scetis praying night and day for victory over anger.", "Abba Ammonas"], ["The nearer a man draws to God, the more he sees himself a sinner.", "Abba Matoes"], ["I have sold the very book that told me to sell all and give to the poor.", "Abba Serapion"], ["It is better to eat meat and drink wine than to devour your brothers by slander.", "Abba Hyperechius"], ["If you want God to hear your prayer quickly, first pray for your enemies.", "Abba Zeno"], ["A treasure on display loses its value, and so does a virtue made known.", "Amma Syncletica"], ["It is possible to be a solitary in your mind while living in a crowd.", "Amma Syncletica"], ["It is dangerous to teach before you have first been trained in the practical life.", "Amma Syncletica"], ["Neither asceticism nor vigils nor any suffering can save; only true humility can.", "Amma Theodora"], ["I will pray that my heart be pure toward everyone, not that everyone approve of me.", "Amma Sarah"]];
+function mqInit(){const s=document.getElementById('mqs'),t=QUOTES.map(q=>q[0]+' ('+q[1]+')').join('   ◆   ')+'   ◆   ';
+ s.innerHTML='<span>'+esc(t)+'</span><span>'+esc(t)+'</span>';const d=s.scrollWidth/2/55;
+ if(d>0){s.style.animationDuration=d+'s';s.style.animationDelay='-'+Math.random()*d+'s'}}
+function mqToggle(){S.cfg.mq=!S.cfg.mq;save();document.body.classList.toggle('mqmin',!!S.cfg.mq)}
+render();mqInit();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
